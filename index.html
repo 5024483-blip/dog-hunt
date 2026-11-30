@@ -5,25 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ruby & Dixie's Adventure</title>
     <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; }
-        body { margin: 0; background-color: #1e1e2e; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
-        #game-container { width: 800px; height: 550px; background-color: #2b2b40; border: 4px solid #f5c2e7; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+        * { box-sizing: border-box; font-family: sans-serif; user-select: none; }
+        body { margin: 0; background: #1e1e2e; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        #game-container { width: 800px; height: 550px; background: #2b2b40; border: 4px solid #f5c2e7; border-radius: 15px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
         .screen { display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; }
         .active { display: flex; }
-        h1 { font-size: 2.5rem; margin-bottom: 10px; color: #f5c2e7; text-shadow: 2px 2px #11111b; }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; color: #f5c2e7; }
         h2 { color: #a6e3a1; }
-        .btn { background-color: #89b4fa; color: #11111b; border: none; padding: 15px 30px; margin: 10px; font-size: 1.2rem; font-weight: bold; border-radius: 10px; cursor: pointer; transition: transform 0.1s, background-color 0.2s; min-width: 200px; }
-        .btn:hover { background-color: #b4befe; transform: scale(1.05); }
-        .btn:active { transform: scale(0.95); }
-        .btn-back { background-color: #f38ba8; position: absolute; top: 20px; left: 20px; min-width: auto; padding: 10px 20px; font-size: 1rem; }
+        .btn { background: #89b4fa; color: #11111b; border: none; padding: 15px 30px; margin: 10px; font-size: 1.2rem; font-weight: bold; border-radius: 10px; cursor: pointer; min-width: 200px; }
+        .btn:hover { background: #b4befe; transform: scale(1.05); }
+        .btn-back { background: #f38ba8; position: absolute; top: 20px; left: 20px; min-width: auto; padding: 10px 20px; font-size: 1rem; }
         .dog-select-container { display: flex; gap: 40px; margin-top: 20px; }
-        .dog-card { background-color: #313244; border: 3px solid #89b4fa; border-radius: 15px; padding: 20px; cursor: pointer; transition: transform 0.2s, border-color 0.2s; width: 220px; }
-        .dog-card:hover { transform: translateY(-10px); border-color: #f5c2e7; }
+        .dog-card { background: #313244; color: white; border: 3px solid #89b4fa; border-radius: 15px; padding: 20px; cursor: pointer; width: 220px; font-size: 1rem; }
+        .dog-card:hover { transform: translateY(-8px); border-color: #f5c2e7; }
         .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
-        .shop-item { background-color: #313244; border: 2px solid #a6e3a1; border-radius: 10px; padding: 15px; margin: 10px; width: 80%; display: flex; justify-content: space-between; align-items: center; }
+        .shop-item { background: #313244; border: 2px solid #a6e3a1; border-radius: 10px; padding: 15px; margin: 10px; width: 80%; display: flex; justify-content: space-between; align-items: center; }
         .hud { position: absolute; top: 20px; right: 25px; background: #11111b; padding: 10px 20px; border-radius: 20px; font-weight: bold; color: #f9e2af; border: 2px solid #f9e2af; }
-        canvas { background-color: #181825; border: 3px solid #89b4fa; border-radius: 10px; margin-top: 30px; }
-        .info-box { background: #313244; padding: 30px; border-radius: 15px; max-width: 600px; line-height: 1.6; font-size: 1.2rem; }
+        canvas { background: #181825; border: 3px solid #89b4fa; border-radius: 10px; margin-top: 30px; }
+        .info-box { background: #313244; padding: 25px; border-radius: 15px; max-width: 600px; line-height: 1.6; font-size: 1.1rem; }
     </style>
 </head>
 <body>
@@ -37,37 +36,33 @@
         <h1>Choose Your Dog!</h1>
         <p>Click on a dog to begin your adventure</p>
         <div class="dog-select-container">
-            <div class="dog-card" onclick="selectDog('Ruby', '#ff79c6')">
-                <svg width="100" height="100" viewBox="0 0 100 100">
+            <button type="button" class="dog-card" id="pick-ruby">
+                <svg width="100" height="100" viewBox="0 0 100 100" style="pointer-events: none;">
                     <rect x="25" y="30" width="50" height="45" rx="10" fill="#11111b"/>
                     <polygon points="25,35 15,15 40,30" fill="#11111b"/>
                     <polygon points="75,35 85,15 60,30" fill="#11111b"/>
-                    <circle cx="38" cy="48" r="5" fill="white"/>
-                    <circle cx="62" cy="48" r="5" fill="white"/>
-                    <circle cx="38" cy="48" r="2" fill="black"/>
-                    <circle cx="62" cy="48" r="2" fill="black"/>
+                    <circle cx="38" cy="48" r="5" fill="white"/><circle cx="62" cy="48" r="5" fill="white"/>
+                    <circle cx="38" cy="48" r="2" fill="black"/><circle cx="62" cy="48" r="2" fill="black"/>
                     <ellipse cx="50" cy="60" rx="8" ry="5" fill="#45475a"/>
                     <rect x="30" y="72" width="40" height="8" rx="4" fill="#ff79c6"/>
                 </svg>
                 <h2>Ruby</h2>
                 <p>Black Dog (Pink Collar)</p>
-            </div>
+            </button>
 
-            <div class="dog-card" onclick="selectDog('Dixie', '#89dceb')">
-                <svg width="100" height="100" viewBox="0 0 100 100">
+            <button type="button" class="dog-card" id="pick-dixie">
+                <svg width="100" height="100" viewBox="0 0 100 100" style="pointer-events: none;">
                     <rect x="25" y="30" width="50" height="45" rx="10" fill="#11111b"/>
                     <polygon points="25,35 15,15 40,30" fill="#11111b"/>
                     <polygon points="75,35 85,15 60,30" fill="#11111b"/>
-                    <circle cx="38" cy="48" r="5" fill="white"/>
-                    <circle cx="62" cy="48" r="5" fill="white"/>
-                    <circle cx="38" cy="48" r="2" fill="black"/>
-                    <circle cx="62" cy="48" r="2" fill="black"/>
+                    <circle cx="38" cy="48" r="5" fill="white"/><circle cx="62" cy="48" r="5" fill="white"/>
+                    <circle cx="38" cy="48" r="2" fill="black"/><circle cx="62" cy="48" r="2" fill="black"/>
                     <ellipse cx="50" cy="60" rx="8" ry="5" fill="#45475a"/>
                     <rect x="30" y="72" width="40" height="8" rx="4" fill="#89dceb"/>
                 </svg>
                 <h2>Dixie</h2>
                 <p>Black Dog (Blue Collar)</p>
-            </div>
+            </button>
         </div>
     </div>
 
@@ -75,65 +70,53 @@
         <h1>Main Menu</h1>
         <p>Welcome, <span id="menu-dog-name" style="color:#f5c2e7; font-weight:bold;"></span>!</p>
         <div class="menu-grid">
-            <button class="btn" onclick="showScreen('screen-levels')">Play</button>
-            <button class="btn" onclick="showScreen('screen-shop')">Power-Up Shop</button>
-            <button class="btn" onclick="showScreen('screen-howto')">How to Play</button>
-            <button class="btn" onclick="showScreen('screen-credits')">Credits</button>
+            <button type="button" class="btn" onclick="showScreen('screen-levels')">Play</button>
+            <button type="button" class="btn" onclick="showScreen('screen-shop')">Power-Up Shop</button>
+            <button type="button" class="btn" onclick="showScreen('screen-howto')">How to Play</button>
+            <button type="button" class="btn" onclick="showScreen('screen-credits')">Credits</button>
         </div>
     </div>
 
     <div id="screen-levels" class="screen">
-        <button class="btn btn-back" onclick="showScreen('screen-menu')">← Back</button>
+        <button type="button" class="btn btn-back" onclick="showScreen('screen-menu')">← Back</button>
         <h1>Select a Level</h1>
         <div class="menu-grid">
-            <button class="btn" onclick="startLevel(1)">Level 1</button>
-            <button class="btn" onclick="startLevel(2)">Level 2</button>
-            <button class="btn" onclick="startLevel(3)">Level 3</button>
-            <button class="btn" onclick="startLevel(4)">Level 4</button>
+            <button type="button" class="btn" onclick="startLevel(1)">Level 1</button>
+            <button type="button" class="btn" onclick="startLevel(2)">Level 2</button>
+            <button type="button" class="btn" onclick="startLevel(3)">Level 3</button>
+            <button type="button" class="btn" onclick="startLevel(4)">Level 4</button>
         </div>
     </div>
 
     <div id="screen-shop" class="screen">
-        <button class="btn btn-back" onclick="showScreen('screen-menu')">← Back</button>
+        <button type="button" class="btn btn-back" onclick="showScreen('screen-menu')">← Back</button>
         <h1>Power-Up Shop</h1>
         <div class="shop-item">
-            <div style="text-align: left;">
-                <strong style="font-size: 1.3rem;">Shoot</strong><br>
-                <span style="color: #bac2de;">Press SPACE in-game to bark projectiles!</span>
-            </div>
-            <button id="btn-buy-shoot" class="btn" style="min-width: 140px;" onclick="buyPowerUp('shoot', 100)">$100</button>
+            <div style="text-align: left;"><strong>Shoot</strong><br><span style="color: #bac2de;">Press SPACE in-game to bark projectiles!</span></div>
+            <button type="button" id="btn-buy-shoot" class="btn" style="min-width: 140px;" onclick="buyPowerUp('shoot', 100)">$100</button>
         </div>
         <div class="shop-item">
-            <div style="text-align: left;">
-                <strong style="font-size: 1.3rem;">Axe</strong><br>
-                <span style="color: #bac2de;">Press E in-game to swing a mighty axe!</span>
-            </div>
-            <button id="btn-buy-axe" class="btn" style="min-width: 140px;" onclick="buyPowerUp('axe', 200)">$200</button>
+            <div style="text-align: left;"><strong>Axe</strong><br><span style="color: #bac2de;">Press E in-game to swing a mighty axe!</span></div>
+            <button type="button" id="btn-buy-axe" class="btn" style="min-width: 140px;" onclick="buyPowerUp('axe', 200)">$200</button>
         </div>
         <div class="shop-item">
-            <div style="text-align: left;">
-                <strong style="font-size: 1.3rem;">Super Sprint</strong><br>
-                <span style="color: #bac2de;">Hold SHIFT in-game to run super fast!</span>
-            </div>
-            <button id="btn-buy-sprint" class="btn" style="min-width: 140px;" onclick="buyPowerUp('sprint', 1000)">$1000</button>
+            <div style="text-align: left;"><strong>Super Sprint</strong><br><span style="color: #bac2de;">Hold SHIFT in-game to run super fast!</span></div>
+            <button type="button" id="btn-buy-sprint" class="btn" style="min-width: 140px;" onclick="buyPowerUp('sprint', 1000)">$1000</button>
         </div>
     </div>
 
     <div id="screen-howto" class="screen">
-        <button class="btn btn-back" onclick="showScreen('screen-menu')">← Back</button>
+        <button type="button" class="btn btn-back" onclick="showScreen('screen-menu')">← Back</button>
         <h1>How to Play</h1>
         <div class="info-box">
             <p><strong>Move:</strong> Use <strong>W, A, S, D</strong> or <strong>Arrow Keys</strong> to move your dog.</p>
-            <p><strong>Goal:</strong> Collect all the golden bones ($) in each level while avoiding the red cats!</p>
-            <p><strong>Power-Ups:</strong><br>
-            • <strong>Shoot ($100):</strong> Press <strong>SPACE</strong> to blast enemies.<br>
-            • <strong>Axe ($200):</strong> Press <strong>E</strong> to chop nearby enemies.<br>
-            • <strong>Super Sprint ($1000):</strong> Hold <strong>SHIFT</strong> for turbo speed!</p>
+            <p><strong>Goal:</strong> Collect all the golden bones ($) while avoiding the red cats!</p>
+            <p><strong>Power-Ups:</strong> SPACE = Shoot ($100) | E = Axe ($200) | SHIFT = Super Sprint ($1000)</p>
         </div>
     </div>
 
     <div id="screen-credits" class="screen">
-        <button class="btn btn-back" onclick="showScreen('screen-menu')">← Back</button>
+        <button type="button" class="btn btn-back" onclick="showScreen('screen-menu')">← Back</button>
         <h1>Credits</h1>
         <div class="info-box">
             <h2 style="margin-top: 0;">Owner/creator: cooper</h2>
@@ -143,7 +126,7 @@
     </div>
 
     <div id="screen-game" class="screen">
-        <button class="btn btn-back" onclick="exitLevel()">← Quit Level</button>
+        <button type="button" class="btn btn-back" onclick="exitLevel()">← Quit Level</button>
         <h2 id="level-title" style="margin: 0;">Level 1</h2>
         <canvas id="gameCanvas" width="720" height="400"></canvas>
     </div>
@@ -174,10 +157,26 @@
         showScreen('screen-menu');
     }
 
+    document.getElementById('pick-ruby').addEventListener('click', () => selectDog('Ruby', '#ff79c6'));
+    document.getElementById('pick-dixie').addEventListener('click', () => selectDog('Dixie', '#89dceb'));
+
     function buyPowerUp(item, cost) {
         if (powerUps[item]) return;
         if (money >= cost) {
             money -= cost;
             powerUps[item] = true;
             const btn = document.getElementById('btn-buy-' + item);
+            btn.innerText = "OWNED";
+            btn.style.backgroundColor = "#a6e3a1";
+            updateHUD();
+        } else {
+            alert("Not enough money! Play levels to collect more $.");
+        }
+    }
+
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    let gameLoop = null;
+    let currentLevel = 1;
+
 
