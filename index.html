@@ -5,145 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ruby & Dixie's Adventure</title>
     <style>
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            user-select: none;
-        }
-        body {
-            margin: 0;
-            background-color: #1e1e2e;
-            color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            overflow: hidden;
-        }
-        #game-container {
-            width: 800px;
-            height: 550px;
-            background-color: #2b2b40;
-            border: 4px solid #f5c2e7;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            text-align: center;
-        }
-        .screen {
-            display: none;
-            width: 100%;
-            height: 100%;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        .active {
-            display: flex;
-        }
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            color: #f5c2e7;
-            text-shadow: 2px 2px #11111b;
-        }
-        h2 {
-            color: #a6e3a1;
-        }
-        .btn {
-            background-color: #89b4fa;
-            color: #11111b;
-            border: none;
-            padding: 15px 30px;
-            margin: 10px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: transform 0.1s, background-color 0.2s;
-            min-width: 200px;
-        }
-        .btn:hover {
-            background-color: #b4befe;
-            transform: scale(1.05);
-        }
-        .btn:active {
-            transform: scale(0.95);
-        }
-        .btn-back {
-            background-color: #f38ba8;
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            min-width: auto;
-            padding: 10px 20px;
-            font-size: 1rem;
-        }
-        .dog-select-container {
-            display: flex;
-            gap: 40px;
-            margin-top: 20px;
-        }
-        .dog-card {
-            background-color: #313244;
-            border: 3px solid #89b4fa;
-            border-radius: 15px;
-            padding: 20px;
-            cursor: pointer;
-            transition: transform 0.2s, border-color 0.2s;
-            width: 220px;
-        }
-        .dog-card:hover {
-            transform: translateY(-10px);
-            border-color: #f5c2e7;
-        }
-        .menu-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 20px;
-        }
-        .shop-item {
-            background-color: #313244;
-            border: 2px solid #a6e3a1;
-            border-radius: 10px;
-            padding: 15px;
-            margin: 10px;
-            width: 80%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .hud {
-            position: absolute;
-            top: 20px;
-            right: 25px;
-            background: #11111b;
-            padding: 10px 20px;
-            border-radius: 20px;
-            font-weight: bold;
-            color: #f9e2af;
-            border: 2px solid #f9e2af;
-        }
-        canvas {
-            background-color: #181825;
-            border: 3px solid #89b4fa;
-            border-radius: 10px;
-            margin-top: 30px;
-        }
-        .info-box {
-            background: #313244;
-            padding: 30px;
-            border-radius: 15px;
-            max-width: 600px;
-            line-height: 1.6;
-            font-size: 1.2rem;
-        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; }
+        body { margin: 0; background-color: #1e1e2e; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        #game-container { width: 800px; height: 550px; background-color: #2b2b40; border: 4px solid #f5c2e7; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+        .screen { display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; }
+        .active { display: flex; }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; color: #f5c2e7; text-shadow: 2px 2px #11111b; }
+        h2 { color: #a6e3a1; }
+        .btn { background-color: #89b4fa; color: #11111b; border: none; padding: 15px 30px; margin: 10px; font-size: 1.2rem; font-weight: bold; border-radius: 10px; cursor: pointer; transition: transform 0.1s, background-color 0.2s; min-width: 200px; }
+        .btn:hover { background-color: #b4befe; transform: scale(1.05); }
+        .btn:active { transform: scale(0.95); }
+        .btn-back { background-color: #f38ba8; position: absolute; top: 20px; left: 20px; min-width: auto; padding: 10px 20px; font-size: 1rem; }
+        .dog-select-container { display: flex; gap: 40px; margin-top: 20px; }
+        .dog-card { background-color: #313244; border: 3px solid #89b4fa; border-radius: 15px; padding: 20px; cursor: pointer; transition: transform 0.2s, border-color 0.2s; width: 220px; }
+        .dog-card:hover { transform: translateY(-10px); border-color: #f5c2e7; }
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .shop-item { background-color: #313244; border: 2px solid #a6e3a1; border-radius: 10px; padding: 15px; margin: 10px; width: 80%; display: flex; justify-content: space-between; align-items: center; }
+        .hud { position: absolute; top: 20px; right: 25px; background: #11111b; padding: 10px 20px; border-radius: 20px; font-weight: bold; color: #f9e2af; border: 2px solid #f9e2af; }
+        canvas { background-color: #181825; border: 3px solid #89b4fa; border-radius: 10px; margin-top: 30px; }
+        .info-box { background: #313244; padding: 30px; border-radius: 15px; max-width: 600px; line-height: 1.6; font-size: 1.2rem; }
     </style>
 </head>
 <body>
@@ -216,7 +96,6 @@
     <div id="screen-shop" class="screen">
         <button class="btn btn-back" onclick="showScreen('screen-menu')">← Back</button>
         <h1>Power-Up Shop</h1>
-        
         <div class="shop-item">
             <div style="text-align: left;">
                 <strong style="font-size: 1.3rem;">Shoot</strong><br>
@@ -224,7 +103,6 @@
             </div>
             <button id="btn-buy-shoot" class="btn" style="min-width: 140px;" onclick="buyPowerUp('shoot', 100)">$100</button>
         </div>
-
         <div class="shop-item">
             <div style="text-align: left;">
                 <strong style="font-size: 1.3rem;">Axe</strong><br>
@@ -232,7 +110,6 @@
             </div>
             <button id="btn-buy-axe" class="btn" style="min-width: 140px;" onclick="buyPowerUp('axe', 200)">$200</button>
         </div>
-
         <div class="shop-item">
             <div style="text-align: left;">
                 <strong style="font-size: 1.3rem;">Super Sprint</strong><br>
@@ -261,3 +138,46 @@
         <div class="info-box">
             <h2 style="margin-top: 0;">Owner/creator: cooper</h2>
             <h2>Inspired by Oliver</h2>
+            <p style="color: #bac2de; margin-bottom: 0;">Thank you for playing Ruby & Dixie's Adventure!</p>
+        </div>
+    </div>
+
+    <div id="screen-game" class="screen">
+        <button class="btn btn-back" onclick="exitLevel()">← Quit Level</button>
+        <h2 id="level-title" style="margin: 0;">Level 1</h2>
+        <canvas id="gameCanvas" width="720" height="400"></canvas>
+    </div>
+</div>
+
+<script>
+    let selectedDog = "";
+    let collarColor = "#ff79c6";
+    let money = 100;
+    let powerUps = { shoot: false, axe: false, sprint: false };
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+        updateHUD();
+    }
+
+    function updateHUD() {
+        document.getElementById('hud-dog').innerText = selectedDog;
+        document.getElementById('hud-money').innerText = money;
+    }
+
+    function selectDog(name, color) {
+        selectedDog = name;
+        collarColor = color;
+        document.getElementById('menu-dog-name').innerText = name;
+        document.getElementById('hud').style.display = 'block';
+        showScreen('screen-menu');
+    }
+
+    function buyPowerUp(item, cost) {
+        if (powerUps[item]) return;
+        if (money >= cost) {
+            money -= cost;
+            powerUps[item] = true;
+            const btn = document.getElementById('btn-buy-' + item);
+
