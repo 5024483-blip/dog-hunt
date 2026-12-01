@@ -32,11 +32,11 @@
     <h1>Choose Your Dog!</h1>
     <p>Click on a dog to begin your adventure</p>
     <div class="dogs">
-      <button type="button" class="card" onclick="pickDog('Ruby','#ff79c6')">
+      <button type="button" class="card" id="btn-ruby">
         <svg width="100" height="100" viewBox="0 0 100 100"><rect x="25" y="30" width="50" height="45" rx="10" fill="#11111b"/><polygon points="25,35 15,15 40,30" fill="#11111b"/><polygon points="75,35 85,15 60,30" fill="#11111b"/><circle cx="38" cy="48" r="5" fill="white"/><circle cx="62" cy="48" r="5" fill="white"/><circle cx="38" cy="48" r="2" fill="black"/><circle cx="62" cy="48" r="2" fill="black"/><ellipse cx="50" cy="60" rx="8" ry="5" fill="#45475a"/><rect x="30" y="72" width="40" height="8" rx="4" fill="#ff79c6"/></svg>
         <h2>Ruby</h2><p>Black Dog (Pink Collar)</p>
       </button>
-      <button type="button" class="card" onclick="pickDog('Dixie','#89dceb')">
+      <button type="button" class="card" id="btn-dixie">
         <svg width="100" height="100" viewBox="0 0 100 100"><rect x="25" y="30" width="50" height="45" rx="10" fill="#11111b"/><polygon points="25,35 15,15 40,30" fill="#11111b"/><polygon points="75,35 85,15 60,30" fill="#11111b"/><circle cx="38" cy="48" r="5" fill="white"/><circle cx="62" cy="48" r="5" fill="white"/><circle cx="38" cy="48" r="2" fill="black"/><circle cx="62" cy="48" r="2" fill="black"/><ellipse cx="50" cy="60" rx="8" ry="5" fill="#45475a"/><rect x="30" y="72" width="40" height="8" rx="4" fill="#89dceb"/></svg>
         <h2>Dixie</h2><p>Black Dog (Blue Collar)</p>
       </button>
@@ -47,46 +47,46 @@
     <h1>Main Menu</h1>
     <p>Welcome, <span id="mdog" style="color:#f5c2e7;font-weight:bold;"></span>!</p>
     <div class="grid">
-      <button type="button" class="btn" onclick="go('s-levels')">Play</button>
-      <button type="button" class="btn" onclick="go('s-shop')">Power-Up Shop</button>
-      <button type="button" class="btn" onclick="go('s-howto')">How to Play</button>
-      <button type="button" class="btn" onclick="go('s-credits')">Credits</button>
+      <button type="button" class="btn" id="btn-play">Play</button>
+      <button type="button" class="btn" id="btn-shop">Power-Up Shop</button>
+      <button type="button" class="btn" id="btn-howto">How to Play</button>
+      <button type="button" class="btn" id="btn-credits">Credits</button>
     </div>
   </div>
 
   <div id="s-levels" class="screen">
-    <button type="button" class="btn back" onclick="go('s-menu')">← Back</button>
+    <button type="button" class="btn back" id="back-levels">← Back</button>
     <h1>Select a Level</h1>
     <div class="grid">
-      <button type="button" class="btn" onclick="play(1)">Level 1</button>
-      <button type="button" class="btn" onclick="play(2)">Level 2</button>
-      <button type="button" class="btn" onclick="play(3)">Level 3</button>
-      <button type="button" class="btn" onclick="play(4)">Level 4</button>
+      <button type="button" class="btn" id="lvl-1">Level 1</button>
+      <button type="button" class="btn" id="lvl-2">Level 2</button>
+      <button type="button" class="btn" id="lvl-3">Level 3</button>
+      <button type="button" class="btn" id="lvl-4">Level 4</button>
     </div>
   </div>
 
   <div id="s-shop" class="screen">
-    <button type="button" class="btn back" onclick="go('s-menu')">← Back</button>
+    <button type="button" class="btn back" id="back-shop">← Back</button>
     <h1>Power-Up Shop</h1>
-    <div class="item"><div style="text-align:left"><strong>Shoot</strong><br><small>Press SPACE in-game to shoot!</small></div><button id="b-shoot" class="btn" style="min-width:130px" onclick="buy('shoot',100)">$100</button></div>
-    <div class="item"><div style="text-align:left"><strong>Axe</strong><br><small>Press E in-game to swing an axe!</small></div><button id="b-axe" class="btn" style="min-width:130px" onclick="buy('axe',200)">$200</button></div>
-    <div class="item"><div style="text-align:left"><strong>Super Sprint</strong><br><small>Hold SHIFT in-game to run super fast!</small></div><button id="b-sprint" class="btn" style="min-width:130px" onclick="buy('sprint',1000)">$1000</button></div>
+    <div class="item"><div style="text-align:left"><strong>Shoot</strong><br><small>Press SPACE in-game to shoot!</small></div><button type="button" id="b-shoot" class="btn" style="min-width:130px">$100</button></div>
+    <div class="item"><div style="text-align:left"><strong>Axe</strong><br><small>Press E in-game to swing an axe!</small></div><button type="button" id="b-axe" class="btn" style="min-width:130px">$200</button></div>
+    <div class="item"><div style="text-align:left"><strong>Super Sprint</strong><br><small>Hold SHIFT in-game to run super fast!</small></div><button type="button" id="b-sprint" class="btn" style="min-width:130px">$1000</button></div>
   </div>
 
   <div id="s-howto" class="screen">
-    <button type="button" class="btn back" onclick="go('s-menu')">← Back</button>
+    <button type="button" class="btn back" id="back-howto">← Back</button>
     <h1>How to Play</h1>
     <div class="box"><p><b>Move:</b> W, A, S, D or Arrow Keys</p><p><b>Goal:</b> Collect all golden $ coins and avoid the red enemies!</p><p><b>Power-Ups:</b> SPACE = Shoot | E = Axe | SHIFT = Super Sprint</p></div>
   </div>
 
   <div id="s-credits" class="screen">
-    <button type="button" class="btn back" onclick="go('s-menu')">← Back</button>
+    <button type="button" class="btn back" id="back-credits">← Back</button>
     <h1>Credits</h1>
     <div class="box"><h2 style="margin-top:0">Owner/creator: cooper</h2><h2>Inspired by Oliver</h2></div>
   </div>
 
   <div id="s-play" class="screen">
-    <button type="button" class="btn back" onclick="quit()">← Quit Level</button>
+    <button type="button" class="btn back" id="btn-quit">← Quit Level</button>
     <h2 id="ltitle" style="margin:0">Level 1</h2>
     <canvas id="cv" width="720" height="400"></canvas>
   </div>
@@ -101,6 +101,25 @@ function go(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.rem
 function hud(){ document.getElementById('hdog').innerText=dog; document.getElementById('hmoney').innerText=money; }
 function pickDog(n,c){ dog=n; collar=c; document.getElementById('mdog').innerText=n; document.getElementById('hud').style.display='block'; go('s-menu'); }
 function buy(k,cost){ if(ups[k])return; if(money>=cost){ money-=cost; ups[k]=true; let b=document.getElementById('b-'+k); b.innerText="OWNED"; b.style.background="#a6e3a1"; hud(); } else alert("Not enough money!"); }
+
+document.getElementById('btn-ruby').onclick=()=>pickDog('Ruby','#ff79c6');
+document.getElementById('btn-dixie').onclick=()=>pickDog('Dixie','#89dceb');
+document.getElementById('btn-play').onclick=()=>go('s-levels');
+document.getElementById('btn-shop').onclick=()=>go('s-shop');
+document.getElementById('btn-howto').onclick=()=>go('s-howto');
+document.getElementById('btn-credits').onclick=()=>go('s-credits');
+document.getElementById('back-levels').onclick=()=>go('s-menu');
+document.getElementById('back-shop').onclick=()=>go('s-menu');
+document.getElementById('back-howto').onclick=()=>go('s-menu');
+document.getElementById('back-credits').onclick=()=>go('s-menu');
+document.getElementById('lvl-1').onclick=()=>play(1);
+document.getElementById('lvl-2').onclick=()=>play(2);
+document.getElementById('lvl-3').onclick=()=>play(3);
+document.getElementById('lvl-4').onclick=()=>play(4);
+document.getElementById('b-shoot').onclick=()=>buy('shoot',100);
+document.getElementById('b-axe').onclick=()=>buy('axe',200);
+document.getElementById('b-sprint').onclick=()=>buy('sprint',1000);
+document.getElementById('btn-quit').onclick=()=>quit();
 
 window.onkeydown=e=>{ keys[e.code]=true; if(e.code==="Space"&&ups.shoot&&loop) shots.push({x:p.x+15,y:p.y+15,vx:p.dx*8,vy:p.dy*8}); if(e.code==="KeyE"&&ups.axe&&loop) axe=15; };
 window.onkeyup=e=>keys[e.code]=false;
@@ -119,21 +138,7 @@ function tick(){
   if(keys.ArrowUp||keys.KeyW){p.y-=sp;p.dx=0;p.dy=-1;} if(keys.ArrowDown||keys.KeyS){p.y+=sp;p.dx=0;p.dy=1;}
   if(keys.ArrowLeft||keys.KeyA){p.x-=sp;p.dx=-1;p.dy=0;} if(keys.ArrowRight||keys.KeyD){p.x+=sp;p.dx=1;p.dy=0;}
   p.x=Math.max(0,Math.min(cv.width-p.s,p.x)); p.y=Math.max(0,Math.min(cv.height-p.s,p.y));
-
   shots.forEach((s,i)=>{ s.x+=s.vx; s.y+=s.vy; bads.forEach((b,j)=>{ if(Math.hypot(s.x-b.x,s.y-b.y)<25){bads.splice(j,1);shots.splice(i,1);} }); });
   if(axe>0){ axe--; bads.forEach((b,j)=>{ if(Math.hypot(p.x-b.x,p.y-b.y)<60) bads.splice(j,1); }); }
-
-  bads.forEach(b=>{
-    b.y+=b.vy; if(b.y<=0||b.y>=cv.height-b.s) b.vy*=-1;
-    if(Math.abs(p.x-b.x)<24&&Math.abs(p.y-b.y)<24){ quit(); alert(dog+" got caught! Try again."); }
-  });
-
+  bads.forEach(b=>{ b.y+=b.vy; if(b.y<=0||b.y>=cv.height-b.s) b.vy*=-1; if(Math.abs(p.x-b.x)<24&&Math.abs(p.y-b.y)<24){ quit(); alert(dog+" got caught! Try again."); } });
   let left=0;
-  coins.forEach(c=>{ if(!c.ok){ left++; if(Math.hypot(p.x-c.x,p.y-c.y)<30){c.ok=true;money+=50;hud();} } });
-  if(left===0){ money+=lvl*100; quit(); alert("Level "+lvl+" Complete! +$"+(lvl*100)+" bonus!"); }
-
-  ctx.clearRect(0,0,cv.width,cv.height);
-  coins.forEach(c=>{ if(!c.ok){ ctx.fillStyle="#f9e2af";ctx.beginPath();ctx.arc(c.x+10,c.y+10,10,0,7);ctx.fill();ctx.fillStyle="#111";ctx.fillText("$",c.x+6,c.y+14); } });
-  bads.forEach(b=>{ ctx.fillStyle="#f38ba8";ctx.fillRect(b.x,b.y,b.s,b.s);ctx.fillStyle="#fff";ctx.fillRect(b.x+5,b.y+8,5,5);ctx.fillRect(b.x+18,b.y+8,5,5); });
-  ctx.fillStyle="#89dceb"; shots.forEach(s=>{ ctx.beginPath();ctx.arc(s.x,s.y,6,0,7);ctx.fill(); });
-  if(axe>0){ ctx.strokeStyle="#a6e3a1";ctx.lineWidth=5;ctx.beginPath();ctx.arc(p.x+15,p.y+15,45,0,7);ctx.stroke(); }
